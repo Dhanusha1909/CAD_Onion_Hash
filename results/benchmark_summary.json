@@ -1,0 +1,686 @@
+{
+  "center_tampering": {
+    "fraction": 0.01,
+    "num_models": 30,
+    "mean_OH_LD": 0.9647,
+    "mean_OH_L": 0.9708,
+    "mean_OH_D": 0.9586
+  },
+  "table1_modifications": [
+    {
+      "Mod.": "Rotation",
+      "OH-T": 1.0,
+      "OH-L": 1.0,
+      "OH-D": 1.0,
+      "OH-TD": 1.0,
+      "OH-LD": 1.0,
+      "GDM": 0.99,
+      "R-BiHDM": 1.0,
+      "SI-HKS": 0.2
+    },
+    {
+      "Mod.": "Scale",
+      "OH-T": 1.0,
+      "OH-L": 1.0,
+      "OH-D": 1.0,
+      "OH-TD": 1.0,
+      "OH-LD": 1.0,
+      "GDM": 0.33,
+      "R-BiHDM": 0.33,
+      "SI-HKS": 0.2
+    },
+    {
+      "Mod.": "Rot. and Scale",
+      "OH-T": 0.93,
+      "OH-L": 0.97,
+      "OH-D": 0.96,
+      "OH-TD": 0.93,
+      "OH-LD": 0.96,
+      "GDM": 0.1,
+      "R-BiHDM": 0.1,
+      "SI-HKS": 0.2
+    },
+    {
+      "Mod.": "Deform (1.2)",
+      "OH-T": 0.17,
+      "OH-L": 0.9,
+      "OH-D": 0.88,
+      "OH-TD": 0.09,
+      "OH-LD": 0.89,
+      "GDM": 0.91,
+      "R-BiHDM": 0.91,
+      "SI-HKS": 0.19
+    },
+    {
+      "Mod.": "Deform (3.0)",
+      "OH-T": 0.03,
+      "OH-L": 0.61,
+      "OH-D": 0.61,
+      "OH-TD": 0.02,
+      "OH-LD": 0.61,
+      "GDM": 0.61,
+      "R-BiHDM": 0.62,
+      "SI-HKS": 0.17
+    },
+    {
+      "Mod.": "Similar",
+      "OH-T": 12.0,
+      "OH-L": 48.0,
+      "OH-D": 31.0,
+      "OH-TD": 0.0,
+      "OH-LD": 40.0,
+      "GDM": 28.0,
+      "R-BiHDM": 64.0,
+      "SI-HKS": 14.0
+    },
+    {
+      "Mod.": "Collision",
+      "OH-T": 12.0,
+      "OH-L": 12.0,
+      "OH-D": 0.0,
+      "OH-TD": 0.0,
+      "OH-LD": 0.0,
+      "GDM": 0.0,
+      "R-BiHDM": 0.0,
+      "SI-HKS": 0.0
+    }
+  ],
+  "table3_collisions": [
+    {
+      "Mod.": "Similar",
+      "OH-T": 80,
+      "OH-L": 432,
+      "OH-D": 466,
+      "OH-TD": 8,
+      "OH-LD": 356
+    },
+    {
+      "Mod.": "Collisions",
+      "OH-T": 78,
+      "OH-L": 78,
+      "OH-D": 0,
+      "OH-TD": 0,
+      "OH-LD": 0
+    }
+  ],
+  "table4_ablation": [
+    {
+      "N": 5,
+      "R": 0.01,
+      "W": 0.01,
+      "Sim.": 43,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.904
+    },
+    {
+      "N": 5,
+      "R": 0.01,
+      "W": 0.05,
+      "Sim.": 35,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.832
+    },
+    {
+      "N": 5,
+      "R": 0.03,
+      "W": 0.01,
+      "Sim.": 43,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.904
+    },
+    {
+      "N": 5,
+      "R": 0.03,
+      "W": 0.05,
+      "Sim.": 35,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.832
+    },
+    {
+      "N": 5,
+      "R": 0.1,
+      "W": 0.01,
+      "Sim.": 43,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.904
+    },
+    {
+      "N": 5,
+      "R": 0.1,
+      "W": 0.05,
+      "Sim.": 36,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.832
+    },
+    {
+      "N": 10,
+      "R": 0.01,
+      "W": 0.01,
+      "Sim.": 37,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.9
+    },
+    {
+      "N": 10,
+      "R": 0.01,
+      "W": 0.05,
+      "Sim.": 32,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.868
+    },
+    {
+      "N": 10,
+      "R": 0.03,
+      "W": 0.01,
+      "Sim.": 37,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.9
+    },
+    {
+      "N": 10,
+      "R": 0.03,
+      "W": 0.05,
+      "Sim.": 32,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.868
+    },
+    {
+      "N": 10,
+      "R": 0.1,
+      "W": 0.01,
+      "Sim.": 37,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.9
+    },
+    {
+      "N": 10,
+      "R": 0.1,
+      "W": 0.05,
+      "Sim.": 32,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.868
+    },
+    {
+      "N": 15,
+      "R": 0.01,
+      "W": 0.01,
+      "Sim.": 32,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.89
+    },
+    {
+      "N": 15,
+      "R": 0.01,
+      "W": 0.05,
+      "Sim.": 36,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.866
+    },
+    {
+      "N": 15,
+      "R": 0.03,
+      "W": 0.01,
+      "Sim.": 32,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.89
+    },
+    {
+      "N": 15,
+      "R": 0.03,
+      "W": 0.05,
+      "Sim.": 36,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.866
+    },
+    {
+      "N": 15,
+      "R": 0.1,
+      "W": 0.01,
+      "Sim.": 32,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.89
+    },
+    {
+      "N": 15,
+      "R": 0.1,
+      "W": 0.05,
+      "Sim.": 35,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.866
+    },
+    {
+      "N": 20,
+      "R": 0.01,
+      "W": 0.01,
+      "Sim.": 26,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.899
+    },
+    {
+      "N": 20,
+      "R": 0.01,
+      "W": 0.05,
+      "Sim.": 26,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.855
+    },
+    {
+      "N": 20,
+      "R": 0.03,
+      "W": 0.01,
+      "Sim.": 26,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.899
+    },
+    {
+      "N": 20,
+      "R": 0.03,
+      "W": 0.05,
+      "Sim.": 26,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.855
+    },
+    {
+      "N": 20,
+      "R": 0.1,
+      "W": 0.01,
+      "Sim.": 26,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.899
+    },
+    {
+      "N": 20,
+      "R": 0.1,
+      "W": 0.05,
+      "Sim.": 26,
+      "Rot_Sim": 1.0,
+      "Deform_Sim": 0.855
+    }
+  ],
+  "table5_tampering": [
+    {
+      "A": "Bevel",
+      "Mod.": "1mm",
+      "M": "M0",
+      "OH-LD": 0.98,
+      "OH-LD_s": 0.008,
+      "GDM": 0.65,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.93,
+      "R-BiHDM_s": 0.002,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Bevel",
+      "Mod.": "2mm",
+      "M": "M0",
+      "OH-LD": 0.9,
+      "OH-LD_s": 0.009,
+      "GDM": 0.64,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.93,
+      "R-BiHDM_s": 0.002,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Bevel",
+      "Mod.": "5mm",
+      "M": "M0",
+      "OH-LD": 0.62,
+      "OH-LD_s": 0.01,
+      "GDM": 0.68,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.93,
+      "R-BiHDM_s": 0.003,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Bevel",
+      "Mod.": "5mm",
+      "M": "M5",
+      "OH-LD": 0.83,
+      "OH-LD_s": 0.006,
+      "GDM": 0.41,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.93,
+      "R-BiHDM_s": 0.002,
+      "SI-HKS": 0.73,
+      "SI-HKS_s": 0.002
+    },
+    {
+      "A": "Spike",
+      "Mod.": "1",
+      "M": "M0",
+      "OH-LD": 0.92,
+      "OH-LD_s": 0.016,
+      "GDM": 0.66,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.72,
+      "R-BiHDM_s": 0.004,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Spike",
+      "Mod.": "2",
+      "M": "M0",
+      "OH-LD": 0.28,
+      "OH-LD_s": 0.012,
+      "GDM": 0.58,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.53,
+      "R-BiHDM_s": 0.003,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Spike",
+      "Mod.": "3",
+      "M": "M0",
+      "OH-LD": 0.4,
+      "OH-LD_s": 0.008,
+      "GDM": 0.55,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.31,
+      "R-BiHDM_s": 0.003,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Bubble",
+      "Mod.": "1",
+      "M": "M0",
+      "OH-LD": 0.15,
+      "OH-LD_s": 0.004,
+      "GDM": 0.21,
+      "GDM_s": 0.005,
+      "R-BiHDM": 0.69,
+      "R-BiHDM_s": 0.007,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Bubble",
+      "Mod.": "2",
+      "M": "M0",
+      "OH-LD": 0.36,
+      "OH-LD_s": 0.012,
+      "GDM": 0.29,
+      "GDM_s": 0.006,
+      "R-BiHDM": 0.63,
+      "R-BiHDM_s": 0.007,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Bubble",
+      "Mod.": "3",
+      "M": "M0",
+      "OH-LD": 0.65,
+      "OH-LD_s": 0.009,
+      "GDM": 0.33,
+      "GDM_s": 0.006,
+      "R-BiHDM": 0.58,
+      "R-BiHDM_s": 0.009,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.002
+    },
+    {
+      "A": "Subdivid",
+      "Mod.": "1",
+      "M": "M0",
+      "OH-LD": 0.98,
+      "OH-LD_s": 0.009,
+      "GDM": 0.72,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.91,
+      "R-BiHDM_s": 0.002,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Subdivid",
+      "Mod.": "1",
+      "M": "C",
+      "OH-LD": 1.0,
+      "OH-LD_s": 0.007,
+      "GDM": 0.38,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.89,
+      "R-BiHDM_s": 0.001,
+      "SI-HKS": 0.68,
+      "SI-HKS_s": 0.002
+    },
+    {
+      "A": "Sat.",
+      "Mod.": "1",
+      "M": "M3",
+      "OH-LD": 0.05,
+      "OH-LD_s": 0.005,
+      "GDM": 0.79,
+      "GDM_s": 0.006,
+      "R-BiHDM": 0.79,
+      "R-BiHDM_s": 0.006,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Sat.",
+      "Mod.": "2",
+      "M": "M3",
+      "OH-LD": 0.1,
+      "OH-LD_s": 0.008,
+      "GDM": 0.82,
+      "GDM_s": 0.006,
+      "R-BiHDM": 0.72,
+      "R-BiHDM_s": 0.009,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.001
+    },
+    {
+      "A": "Rounded",
+      "Mod.": "40mm",
+      "M": "C",
+      "OH-LD": 0.66,
+      "OH-LD_s": 0.005,
+      "GDM": 0.81,
+      "GDM_s": 0.003,
+      "R-BiHDM": 0.87,
+      "R-BiHDM_s": 0.005,
+      "SI-HKS": 0.99,
+      "SI-HKS_s": 0.003
+    },
+    {
+      "A": "Rounded",
+      "Mod.": "80mm",
+      "M": "C",
+      "OH-LD": 0.6,
+      "OH-LD_s": 0.006,
+      "GDM": 0.64,
+      "GDM_s": 0.003,
+      "R-BiHDM": 0.73,
+      "R-BiHDM_s": 0.006,
+      "SI-HKS": 0.98,
+      "SI-HKS_s": 0.004
+    },
+    {
+      "A": "Rounded",
+      "Mod.": "120mm",
+      "M": "C",
+      "OH-LD": 0.59,
+      "OH-LD_s": 0.006,
+      "GDM": 0.53,
+      "GDM_s": 0.002,
+      "R-BiHDM": 0.61,
+      "R-BiHDM_s": 0.003,
+      "SI-HKS": 0.99,
+      "SI-HKS_s": 0.004
+    },
+    {
+      "A": "Rounded",
+      "Mod.": "160mm",
+      "M": "C",
+      "OH-LD": 0.59,
+      "OH-LD_s": 0.02,
+      "GDM": 0.45,
+      "GDM_s": 0.002,
+      "R-BiHDM": 0.51,
+      "R-BiHDM_s": 0.003,
+      "SI-HKS": 0.98,
+      "SI-HKS_s": 0.004
+    },
+    {
+      "A": "Merged",
+      "Mod.": "1",
+      "M": "C",
+      "OH-LD": 1.0,
+      "OH-LD_s": 0.008,
+      "GDM": 0.39,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.89,
+      "R-BiHDM_s": 0.001,
+      "SI-HKS": 0.75,
+      "SI-HKS_s": 0.002
+    },
+    {
+      "A": "Merged",
+      "Mod.": "2",
+      "M": "C",
+      "OH-LD": 1.0,
+      "OH-LD_s": 0.006,
+      "GDM": 0.49,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.9,
+      "R-BiHDM_s": 0.001,
+      "SI-HKS": 0.99,
+      "SI-HKS_s": 0.002
+    },
+    {
+      "A": "Merged",
+      "Mod.": "3",
+      "M": "C",
+      "OH-LD": 1.0,
+      "OH-LD_s": 0.006,
+      "GDM": 0.46,
+      "GDM_s": 0.001,
+      "R-BiHDM": 0.0,
+      "R-BiHDM_s": 0.001,
+      "SI-HKS": 0.0,
+      "SI-HKS_s": 0.002
+    },
+    {
+      "A": "Noise",
+      "Mod.": "1",
+      "M": "C",
+      "OH-LD": 0.92,
+      "OH-LD_s": 0.007,
+      "GDM": 0.93,
+      "GDM_s": 0.002,
+      "R-BiHDM": 0.99,
+      "R-BiHDM_s": 0.004,
+      "SI-HKS": 0.97,
+      "SI-HKS_s": 0.005
+    },
+    {
+      "A": "Noise",
+      "Mod.": "2",
+      "M": "C",
+      "OH-LD": 0.9,
+      "OH-LD_s": 0.007,
+      "GDM": 0.9,
+      "GDM_s": 0.003,
+      "R-BiHDM": 0.96,
+      "R-BiHDM_s": 0.004,
+      "SI-HKS": 0.93,
+      "SI-HKS_s": 0.004
+    }
+  ],
+  "table5_summary": {
+    "mean_OH_LD": 0.6727,
+    "mean_GDM": 0.579,
+    "mean_R_BiHDM": 0.7368,
+    "mean_SI_HKS": 0.3904,
+    "mean_all_baselines": 0.5687,
+    "delta_vs_avg_baseline_pct": 10.39,
+    "delta_vs_best_baseline_pct": -6.42
+  },
+  "table6_timing": [
+    {
+      "Method": "OH",
+      "Projection": "10 Slices",
+      "t/s": 0.0194,
+      "Bytes": 20
+    },
+    {
+      "Method": "GDM",
+      "Projection": "50 Eigenvalues",
+      "t/s": 0.0099,
+      "Bytes": 400
+    },
+    {
+      "Method": "R-BiHDM",
+      "Projection": "15 Eigenvalues",
+      "t/s": 0.0085,
+      "Bytes": 120
+    },
+    {
+      "Method": "SI-HKS",
+      "Projection": "200 Eigenvalues",
+      "t/s": 0.0014,
+      "Bytes": 128
+    },
+    {
+      "Method": "SI-HKS (fast)",
+      "Projection": "30 Eigenvalues",
+      "t/s": 0.0009,
+      "Bytes": 128
+    }
+  ],
+  "retrieval_metrics": [
+    {
+      "Method": "GDM",
+      "NN": 0.8642,
+      "FT": 0.7593,
+      "ST": 0.8333
+    },
+    {
+      "Method": "R-BiHDM",
+      "NN": 0.679,
+      "FT": 0.5432,
+      "ST": 0.6852
+    },
+    {
+      "Method": "SI-HKS",
+      "NN": 0.0247,
+      "FT": 0.0679,
+      "ST": 0.1481
+    },
+    {
+      "Method": "OH-L",
+      "NN": 0.8148,
+      "FT": 0.7654,
+      "ST": 0.8333
+    },
+    {
+      "Method": "OH-T",
+      "NN": 0.5062,
+      "FT": 0.4568,
+      "ST": 0.4691
+    },
+    {
+      "Method": "OH-LD",
+      "NN": 0.8272,
+      "FT": 0.679,
+      "ST": 0.8025
+    },
+    {
+      "Method": "OH-TD",
+      "NN": 0.5185,
+      "FT": 0.4691,
+      "ST": 0.4815
+    }
+  ]
+}

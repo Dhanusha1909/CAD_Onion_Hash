@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Onion-Hash — 3D Perceptual Hash & Asset Authentication</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111a2e;
+    --panel2: #16223b;
+    --border: #253454;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1px solid var(--border); padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 19px; letter-spacing: 0.3px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav button {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+    transition: all 0.15s;
+  }
+  nav button.active, nav button:hover {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  main { max-width: 1360px; margin: 18px auto; padding: 0 20px 40px; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: 320px 1fr; }
+  @media (max-width: 960px) { .g2, .g3 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 15px; color: #f8fafc; }
+  .card h3 { margin: 10px 0 6px; font-size: 13px; color: var(--accent2); }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+  select, input[type=text], input[type=number], input[type=file] {
+    width: 100%; background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 7px; padding: 7px 9px; font-size: 13px;
+  }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  .btn {
+    margin-top: 12px; width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border: none; padding: 10px 14px; border-radius: 8px;
+    font-weight: 700; cursor: pointer; font-size: 13px;
+  }
+  .btn.secondary { background: var(--panel2); border: 1px solid var(--border); color: var(--text); }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  canvas.viewer {
+    width: 100%; height: 360px; background: #070d1a; border: 1px solid var(--border);
+    border-radius: 10px; display: block; cursor: grab;
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px;
+    background: #070d1a; border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; word-break: break-all; color: #93c5fd;
+  }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin-top: 10px; }
+  .kpi {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 9px; padding: 10px; text-align: center;
+  }
+  .kpi .v { font-size: 18px; font-weight: 800; color: #fff; }
+  .kpi .l { font-size: 11px; color: var(--muted); }
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  .b-ok { background: rgba(16,185,129,.18); color: #34d399; border: 1px solid rgba(16,185,129,.4); }
+  .b-warn { background: rgba(245,158,11,.18); color: #fbbf24; border: 1px solid rgba(245,158,11,.4); }
+  .b-bad { background: rgba(239,68,68,.18); color: #f87171; border: 1px solid rgba(239,68,68,.4); }
+  .bar-wrap { background: #070d1a; border-radius: 6px; overflow: hidden; height: 10px; margin-top: 4px; }
+  .bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.3s; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+  th { color: var(--muted); font-weight: 600; background: var(--panel2); }
+  .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
+  .img-grid img { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .chk { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text); margin-top: 8px; }
+  .chk input { width: auto; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>🧅 Onion-Hash 3D Asset Authentication</h1>
+    <p>Complete Reproduction of Prummer, Regnath &amp; Kosch (2024) — Elsevier Computer-Aided Design</p>
+  </div>
+  <nav>
+    <button class="active" data-tab="explorer">1. Layer Explorer</button>
+    <button data-tab="tamper">2. Tamper Lab (8 Attacks)</button>
+    <button data-tab="auth">3. Asset Auth &amp; Ledger</button>
+    <button data-tab="bench">4. Benchmarks &amp; Figures</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: HASH & LAYER EXPLORER -->
+  <section id="tab-explorer" class="tab active">
+    <div class="grid g3">
+      <div class="card">
+        <h2>Configuration (Sec 3.1)</h2>
+        <label>Select 3D Model</label>
+        <select id="exp-model"></select>
+        <label>Or Upload STL / OBJ / PLY</label>
+        <input type="file" id="exp-file" accept=".stl,.obj,.ply,.off" />
+        <div class="row">
+          <div><label>Slices (N)</label><input type="number" id="exp-N" value="10" min="1" max="40" /></div>
+          <div><label>Cluster R</label><input type="number" id="exp-R" value="0.01" step="0.01" min="0.001" max="0.5" /></div>
+        </div>
+        <div class="row">
+          <div><label>Min Weight (W)</label><input type="number" id="exp-W" value="0.01" step="0.01" min="0" max="0.5" /></div>
+          <div><label>Min Sphere (S)</label><input type="number" id="exp-S" value="0.05" step="0.01" min="0.01" max="0.9" /></div>
+        </div>
+        <div class="row">
+          <div><label>OH-T (T)</label><input type="number" id="exp-T" value="250" min="1" /></div>
+          <div><label>Threshold τ</label><input type="number" id="exp-tau" value="0.8" step="0.05" min="0" max="1" /></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="exp-sep" /> Separate disconnected meshes</label>
+        <label class="chk"><input type="checkbox" id="exp-unit" /> Normalize to unit bounds (deform robust)</label>
+        <button class="btn" id="btn-hash">Generate Onion-Hash</button>
+        <div class="hint">Drag the 3D canvas to rotate the model, orange intersections, blue dome-points, and green cluster centers.</div>
+      </div>
+
+      <div class="card">
+        <h2>Interactive 3D Onion-Layer &amp; Dome-Point Viewer</h2>
+        <canvas id="canvas-explorer" class="viewer"></canvas>
+        <div class="row" style="margin-top:8px;">
+          <label class="chk"><input type="checkbox" id="vis-int" checked /> <span style="color:#fb923c">● Intersections</span></label>
+          <label class="chk"><input type="checkbox" id="vis-dome" checked /> <span style="color:#60a5fa">● Dome-Points</span></label>
+          <label class="chk"><input type="checkbox" id="vis-cc" checked /> <span style="color:#34d399">▲ Clusters</span></label>
+          <label class="chk"><input type="checkbox" id="vis-sph" checked /> <span style="color:#93c5fd">◯ Outer Sphere</span></label>
+        </div>
+
+        <div class="kpis" id="exp-kpis"></div>
+        <h3>Angle Hash (OH-A, dash-hex)</h3>
+        <div class="mono" id="exp-ahex">—</div>
+        <h3>Distance Hash (OH-D, dash-hex)</h3>
+        <div class="mono" id="exp-dhex">—</div>
+        <h3>Exact Binary SHA-256 (for contrast)</h3>
+        <div class="mono" id="exp-sha" style="color:#94a3b8">—</div>
+        <h3>Per-Slice uint16 Values</h3>
+        <div style="max-height:200px; overflow:auto;">
+          <table id="exp-layers"><thead><tr><th>#</th><th>Radius</th><th>Faces</th><th>Clusters</th><th>Angle Hash</th><th>Dist Hash</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TAMPER LAB -->
+  <section id="tab-tamper" class="tab">
+    <div class="grid g3">
+      <div class="card">
+        <h2>Attack Controls (Fig. 5 &amp; Table 5)</h2>
+        <label>Source 3D Model</label>
+        <select id="tamp-model"></select>
+        <label>Or Upload Custom Model</label>
+        <input type="file" id="tamp-file" accept=".stl,.obj,.ply,.off" />
+        <label>Attack / Modification</label>
+        <select id="tamp-attack"></select>
+        <label>Level / Intensity (optional)</label>
+        <input type="text" id="tamp-level" placeholder="e.g. 2, 5, 80, or 1,1.2,1" />
+        <div class="row">
+          <div><label>N</label><input type="number" id="tamp-N" value="10" min="1" max="30" /></div>
+          <div><label>R</label><input type="number" id="tamp-R" value="0.15" step="0.01" /></div>
+          <div><label>W</label><input type="number" id="tamp-W" value="0.05" step="0.01" /></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="tamp-bl" checked /> Also evaluate GDM / R-BiHDM / SI-HKS</label>
+        <button class="btn" id="btn-tamper">Run Attack &amp; Compare</button>
+        <div class="hint">Defaults use Paper Table 5 preset (N=10, R=0.15, W=0.05).</div>
+      </div>
+      <div class="card">
+        <div class="grid g2">
+          <div>
+            <h2>Original Model</h2>
+            <canvas id="canvas-orig" class="viewer" style="height:260px"></canvas>
+            <div class="mono" id="tamp-orig-hex" style="margin-top:6px">—</div>
+          </div>
+          <div>
+            <h2>Tampered Model</h2>
+            <canvas id="canvas-tamp" class="viewer" style="height:260px"></canvas>
+            <div class="mono" id="tamp-new-hex" style="margin-top:6px">—</div>
+          </div>
+        </div>
+        <div id="tamp-verdict" style="margin-top:12px"></div>
+        <div class="kpis" id="tamp-scores"></div>
+        <div id="tamp-baselines" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ASSET AUTH & LEDGER -->
+  <section id="tab-auth" class="tab">
+    <div class="grid g2">
+      <div class="card">
+        <h2>Register Asset (Link to Owner)</h2>
+        <label>Select Model</label>
+        <select id="reg-model"></select>
+        <label>Or Upload STL / OBJ / PLY</label>
+        <input type="file" id="reg-file" accept=".stl,.obj,.ply,.off" />
+        <div class="row">
+          <div><label>Owner Identity</label><input type="text" id="reg-owner" value="Alice_CAD_Studio" /></div>
+          <div><label>Category</label><input type="text" id="reg-cat" value="Industrial" /></div>
+        </div>
+        <button class="btn" id="btn-register">Register &amp; Sign on IP Ledger</button>
+        <div id="reg-out" style="margin-top:10px"></div>
+
+        <hr style="border-color:var(--border); margin:18px 0" />
+        <h2>Geometric Slice-Angle Query (Sec 2.5 &amp; 5.2)</h2>
+        <div class="row">
+          <div><label>Target Angle (deg, e.g. 90 → 46340)</label><input type="number" id="q-angle" value="90" min="0" max="180" /></div>
+          <div><label>Tolerance (deg)</label><input type="number" id="q-tol" value="5" min="0.5" max="45" /></div>
+        </div>
+        <button class="btn secondary" id="btn-query">Search by Angle</button>
+        <div id="q-out" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Verify Candidate Asset / Counterfeit Check</h2>
+        <label>Select Candidate Model</label>
+        <select id="ver-model"></select>
+        <label>Simulate Tampering Before Upload (optional)</label>
+        <select id="ver-attack"><option value="">— None (Original) —</option></select>
+        <label>Or Upload Candidate File</label>
+        <input type="file" id="ver-file" accept=".stl,.obj,.ply,.off" />
+        <div class="row">
+          <div><label>Method</label><select id="ver-method"><option>OH-LD</option><option>OH-L</option><option>OH-T</option><option>OH-D</option><option>OH-TD</option></select></div>
+          <div><label>Threshold τ</label><input type="number" id="ver-tau" value="0.8" step="0.05" min="0" max="1" /></div>
+        </div>
+        <button class="btn" id="btn-verify">Verify Authenticity</button>
+        <div id="ver-out" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">Registered Assets &amp; Hash-Chained IP Proof Ledger (Sec 5.3)</h2>
+        <button class="btn secondary" id="btn-refresh-db" style="width:auto; margin:0">Refresh</button>
+      </div>
+      <div id="ledger-status" style="margin:8px 0"></div>
+      <div style="max-height:260px; overflow:auto">
+        <table id="assets-table"><thead><tr><th>Asset ID</th><th>Name</th><th>Category</th><th>Owner</th><th>Angle Hex</th><th>Bytes</th><th>Ledger Hash</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BENCHMARKS & PAPER FIGURES -->
+  <section id="tab-bench" class="tab">
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center">
+        <div>
+          <h2 style="margin:0">Paper Reproduction Results &amp; Figures</h2>
+          <p class="hint" style="margin:2px 0 0">Displays pre-generated results from <code>results/</code> or runs a live Table 5 tampering evaluation.</p>
+        </div>
+        <div class="row" style="flex:0 0 auto; gap:8px">
+          <button class="btn secondary" id="btn-load-results" style="margin:0; width:auto">Reload Saved Results</button>
+          <button class="btn" id="btn-run-quick" style="margin:0; width:auto">Run Live Table 5 Check</button>
+        </div>
+      </div>
+      <div id="bench-summary" style="margin-top:12px"></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Generated Paper Figures</h2>
+      <div class="img-grid" id="bench-images"><p class="hint">Run <code>python -m onion_hash.cli benchmark</code> to populate all paper figures (Fig 4, 5, 7, 8, Table 4 &amp; 5).</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Benchmark Tables</h2>
+      <div id="bench-tables"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Minimal offline 3D Canvas wireframe/point-cloud orbit renderer
+class MeshViewer {
+  constructor(canvasId) {
+    this.canvas = document.getElementById(canvasId);
+    this.ctx = this.canvas.getContext('2d');
+    this.rotX = 0.55; this.rotY = -0.65;
+    this.dragging = false; this.lastX = 0; this.lastY = 0;
+    this.data = null; this.layers = null; this.sphereRadius = 0; this.center = [0,0,0];
+    this.options = { showInt: true, showDome: true, showCC: true, showSph: true };
+    this.canvas.addEventListener('mousedown', e => { this.dragging = true; this.lastX = e.clientX; this.lastY = e.clientY; });
+    window.addEventListener('mouseup', () => this.dragging = false);
+    window.addEventListener('mousemove', e => {
+      if (!this.dragging) return;
+      this.rotY += (e.clientX - this.lastX) * 0.01;
+      this.rotX += (e.clientY - this.lastY) * 0.01;
+      this.lastX = e.clientX; this.lastY = e.clientY;
+      this.render();
+    });
+    window.addEventListener('resize', () => this.render());
+  }
+  setData(mesh, layers=null, center=null, maxRadius=0) {
+    this.data = mesh; this.layers = layers;
+    if (center) this.center = center;
+    else if (mesh && mesh.vertices.length) {
+      let sx=0, sy=0, sz=0;
+      for (const v of mesh.vertices) { sx+=v[0]; sy+=v[1]; sz+=v[2]; }
+      const n = mesh.vertices.length;
+      this.center = [sx/n, sy/n, sz/n];
+    }
+    this.sphereRadius = maxRadius;
+    if (!maxRadius && mesh && mesh.vertices.length) {
+      let mr = 0;
+      for (const v of mesh.vertices) {
+        const d = Math.hypot(v[0]-this.center[0], v[1]-this.center[1], v[2]-this.center[2]);
+        if (d > mr) mr = d;
+      }
+      this.sphereRadius = mr || 1;
+    }
+    this.render();
+  }
+  proj(p, scale, cx, cy) {
+    const x = p[0]-this.center[0], y = p[1]-this.center[1], z = p[2]-this.center[2];
+    const cosY = Math.cos(this.rotY), sinY = Math.sin(this.rotY);
+    const cosX = Math.cos(this.rotX), sinX = Math.sin(this.rotX);
+    const x1 = x*cosY + z*sinY;
+    const z1 = -x*sinY + z*cosY;
+    const y2 = y*cosX - z1*sinX;
+    const z2 = y*sinX + z1*cosX;
+    return [cx + x1*scale, cy - y2*scale, z2];
+  }
+  render() {
+    const rect = this.canvas.getBoundingClientRect();
+    const w = Math.max(200, Math.floor(rect.width)), h = Math.max(180, Math.floor(rect.height));
+    if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, w, h);
+    if (!this.data || !this.data.vertices.length) return;
+    const r = Math.max(this.sphereRadius, 1e-4);
+    const scale = (Math.min(w, h) * 0.40) / r;
+    const cx = w * 0.5, cy = h * 0.5;
+
+    // Outer sphere guide circle
+    if (this.options.showSph) {
+      ctx.beginPath(); ctx.arc(cx, cy, r * scale, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(59,130,246,0.28)'; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+    // Mesh edges
+    const verts = this.data.vertices, faces = this.data.faces;
+    ctx.strokeStyle = 'rgba(148,163,184,0.42)'; ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    for (let i = 0; i < faces.length; i++) {
+      const f = faces[i];
+      const p0 = this.proj(verts[f[0]], scale, cx, cy);
+      const p1 = this.proj(verts[f[1]], scale, cx, cy);
+      const p2 = this.proj(verts[f[2]], scale, cx, cy);
+      ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+      ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p0[0], p0[1]);
+    }
+    ctx.stroke();
+
+    // Onion layer points
+    if (this.layers) {
+      if (this.options.showInt) {
+        ctx.fillStyle = 'rgba(249,115,22,0.75)';
+        for (const ld of this.layers) {
+          for (const p of ld.intersection_points) {
+            const q = this.proj(p, scale, cx, cy);
+            ctx.fillRect(q[0]-1.5, q[1]-1.5, 3, 3);
+          }
+        }
+      }
+      if (this.options.showDome) {
+        ctx.fillStyle = 'rgba(59,130,246,0.72)';
+        for (const ld of this.layers) {
+          for (const p of ld.dome_points) {
+            const q = this.proj(p, scale, cx, cy);
+            ctx.beginPath(); ctx.arc(q[0], q[1], 2.0, 0, Math.PI*2); ctx.fill();
+          }
+        }
+      }
+      if (this.options.showCC) {
+        ctx.fillStyle = '#34d399';
+        for (const ld of this.layers) {
+          for (const p of ld.cluster_centers) {
+            const q = this.proj(p, scale, cx, cy);
+            ctx.beginPath(); ctx.moveTo(q[0], q[1]-5); ctx.lineTo(q[0]-4, q[1]+3); ctx.lineTo(q[0]+4, q[1]+3); ctx.closePath(); ctx.fill();
+          }
+        }
+      }
+    }
+    // Robust center marker
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, Math.PI*2); ctx.fill();
+  }
+}
+
+const vExp = new MeshViewer('canvas-explorer');
+const vOrig = new MeshViewer('canvas-orig');
+const vTamp = new MeshViewer('canvas-tamp');
+
+// Tab switching
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'explorer') vExp.render();
+    if (btn.dataset.tab === 'tamper') { vOrig.render(); vTamp.render(); }
+    if (btn.dataset.tab === 'auth') refreshAssets();
+    if (btn.dataset.tab === 'bench') loadResults();
+  });
+});
+
+['vis-int','vis-dome','vis-cc','vis-sph'].forEach(id => {
+  document.getElementById(id).addEventListener('change', () => {
+    vExp.options.showInt = document.getElementById('vis-int').checked;
+    vExp.options.showDome = document.getElementById('vis-dome').checked;
+    vExp.options.showCC = document.getElementById('vis-cc').checked;
+    vExp.options.showSph = document.getElementById('vis-sph').checked;
+    vExp.render();
+  });
+});
+
+async function loadCatalog() {
+  const res = await fetch('/api/catalog');
+  const cat = await res.json();
+  const modelSelects = ['exp-model','tamp-model','reg-model','ver-model'];
+  for (const sid of modelSelects) {
+    const sel = document.getElementById(sid);
+    sel.innerHTML = '';
+    const g1 = document.createElement('optgroup'); g1.label = 'Paper Reference Models';
+    for (const m of cat.reference_models) {
+      const o = new Option(m, m); g1.appendChild(o);
+    }
+    sel.appendChild(g1);
+    const g2 = document.createElement('optgroup'); g2.label = 'FabWave-27 Classes (Table 2)';
+    for (const c of cat.fabwave_classes) {
+      g2.appendChild(new Option(c, 'FW:' + c));
+    }
+    sel.appendChild(g2);
+  }
+  document.getElementById('exp-model').value = 'M1';
+  document.getElementById('tamp-model').value = 'M0';
+  const aSel = document.getElementById('tamp-attack');
+  const vSel = document.getElementById('ver-attack');
+  for (const [k, info] of Object.entries(cat.attacks)) {
+    aSel.appendChild(new Option(`${k} — ${info.description}`, k));
+    vSel.appendChild(new Option(`${k} — ${info.description}`, k));
+  }
+  aSel.value = 'merged_faces';
+}
+
+document.getElementById('btn-hash').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-hash'); btn.disabled = true; btn.textContent = 'Hashing...';
+  try {
+    const fd = new FormData();
+    fd.append('model_name', document.getElementById('exp-model').value);
+    fd.append('N', document.getElementById('exp-N').value);
+    fd.append('R', document.getElementById('exp-R').value);
+    fd.append('W', document.getElementById('exp-W').value);
+    fd.append('S', document.getElementById('exp-S').value);
+    fd.append('T', document.getElementById('exp-T').value);
+    fd.append('tau', document.getElementById('exp-tau').value);
+    fd.append('separate', document.getElementById('exp-sep').checked);
+    fd.append('unit_sphere', document.getElementById('exp-unit').checked);
+    const f = document.getElementById('exp-file').files[0]; if (f) fd.append('file', f);
+    const data = await (await fetch('/api/hash', { method: 'POST', body: fd })).json();
+    const h = data.hash;
+    vExp.setData(data.mesh, h.layers, h.center, h.max_radius);
+    document.getElementById('exp-ahex').textContent = h.angle_hex;
+    document.getElementById('exp-dhex').textContent = h.distance_hex;
+    document.getElementById('exp-sha').textContent = h.file_sha256 || '—';
+    document.getElementById('exp-kpis').innerHTML = `
+      <div class="kpi"><div class="v">${h.byte_size} B</div><div class="l">Angle Hash Size (2·N)</div></div>
+      <div class="kpi"><div class="v">${(h.elapsed_seconds*1000).toFixed(1)} ms</div><div class="l">Compute Time</div></div>
+      <div class="kpi"><div class="v">${h.num_vertices}</div><div class="l">Vertices</div></div>
+      <div class="kpi"><div class="v">${h.num_faces}</div><div class="l">Faces</div></div>
+      <div class="kpi"><div class="v">${h.is_watertight ? 'Yes' : 'No'}</div><div class="l">Watertight</div></div>`;
+    const tb = document.querySelector('#exp-layers tbody');
+    tb.innerHTML = (h.layers || []).map(ld => `<tr><td>${ld.layer_index+1}</td><td>${ld.radius.toFixed(2)}</td><td>${ld.num_intersecting_faces}</td><td>${ld.num_kept_clusters}</td><td class="mono">${ld.angle_hash}</td><td class="mono">${ld.distance_hash}</td></tr>`).join('');
+  } finally { btn.disabled = false; btn.textContent = 'Generate Onion-Hash'; }
+});
+
+document.getElementById('btn-tamper').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-tamper'); btn.disabled = true; btn.textContent = 'Running Attack...';
+  try {
+    const fd = new FormData();
+    fd.append('model_name', document.getElementById('tamp-model').value);
+    fd.append('attack', document.getElementById('tamp-attack').value);
+    fd.append('level', document.getElementById('tamp-level').value);
+    fd.append('N', document.getElementById('tamp-N').value);
+    fd.append('R', document.getElementById('tamp-R').value);
+    fd.append('W', document.getElementById('tamp-W').value);
+    fd.append('include_baselines', document.getElementById('tamp-bl').checked);
+    const f = document.getElementById('tamp-file').files[0]; if (f) fd.append('file', f);
+    const d = await (await fetch('/api/tamper', { method: 'POST', body: fd })).json();
+    vOrig.setData(d.orig.mesh, null, d.orig.hash.center, d.orig.hash.max_radius);
+    vTamp.setData(d.tampered.mesh, null, d.tampered.hash.center, d.tampered.hash.max_radius);
+    document.getElementById('tamp-orig-hex').textContent = 'OH-A: ' + d.orig.hash.angle_hex + '\nFaces: ' + d.orig.mesh.num_faces;
+    document.getElementById('tamp-new-hex').textContent = 'OH-A: ' + d.tampered.hash.angle_hex + '\nFaces: ' + d.tampered.mesh.num_faces;
+    const s = d.similarity;
+    const detected = s['OH-LD'] > 0.8;
+    document.getElementById('tamp-verdict').innerHTML = `
+      <span class="badge ${detected ? 'b-bad' : 'b-warn'}">${detected ? 'TAMPERED COPY DETECTED (OH-LD > τ=0.8)' : 'SIGNIFICANTLY MODIFIED'}</span>
+      <span class="badge ${d.sha256_match ? 'b-ok' : 'b-warn'}" style="margin-left:6px">Binary SHA-256: ${d.sha256_match ? 'SAME' : 'COMPLETELY DIFFERENT'}</span>`;
+    document.getElementById('tamp-scores').innerHTML = ['OH-LD','OH-L','OH-D','OH-T','OH-TD'].map(k => `
+      <div class="kpi"><div class="v">${(s[k]*100).toFixed(1)}%</div><div class="l">${k}</div><div class="bar-wrap"><div class="bar" style="width:${(s[k]*100).toFixed(1)}%"></div></div></div>`).join('');
+    if (d.baselines) {
+      document.getElementById('tamp-baselines').innerHTML = '<h3>Baseline Comparison</h3><div class="kpis">' +
+        Object.entries(d.baselines).map(([k,v]) => `<div class="kpi"><div class="v">${(v*100).toFixed(1)}%</div><div class="l">${k}</div></div>`).join('') + '</div>';
+    } else document.getElementById('tamp-baselines').innerHTML = '';
+  } finally { btn.disabled = false; btn.textContent = 'Run Attack & Compare'; }
+});
+
+document.getElementById('btn-register').addEventListener('click', async () => {
+  const fd = new FormData();
+  fd.append('model_name', document.getElementById('reg-model').value);
+  fd.append('owner', document.getElementById('reg-owner').value);
+  fd.append('category', document.getElementById('reg-cat').value);
+  const f = document.getElementById('reg-file').files[0]; if (f) fd.append('file', f);
+  const d = await (await fetch('/api/register', { method: 'POST', body: fd })).json();
+  document.getElementById('reg-out').innerHTML = `<span class="badge b-ok">REGISTERED ${d.record.asset_id}</span> <span class="hint">Block: ${d.record.ledger_block_hash.slice(0,16)}...</span>`;
+  refreshAssets();
+});
+
+document.getElementById('btn-verify').addEventListener('click', async () => {
+  const fd = new FormData();
+  fd.append('model_name', document.getElementById('ver-model').value);
+  fd.append('attack', document.getElementById('ver-attack').value);
+  fd.append('method', document.getElementById('ver-method').value);
+  fd.append('tau', document.getElementById('ver-tau').value);
+  const f = document.getElementById('ver-file').files[0]; if (f) fd.append('file', f);
+  const d = await (await fetch('/api/verify', { method: 'POST', body: fd })).json();
+  const cls = d.verdict === 'AUTHENTIC_EXACT' ? 'b-ok' : (d.verdict === 'COUNTERFEIT_OR_TAMPERED' ? 'b-bad' : 'b-warn');
+  let html = `<span class="badge ${cls}">${d.verdict}</span><p style="font-size:12px;margin:8px 0">${d.explanation}</p>`;
+  if (d.matches.length) {
+    html += '<table><thead><tr><th>Asset</th><th>Owner</th><th>Score</th><th>SHA-256</th></tr></thead><tbody>' +
+      d.matches.slice(0,5).map(m => `<tr><td>${m.asset.name}</td><td>${m.asset.owner}</td><td>${(m.score*100).toFixed(1)}%</td><td>${m.sha256_match?'Match':'Diff'}</td></tr>`).join('') + '</tbody></table>';
+  }
+  document.getElementById('ver-out').innerHTML = html;
+});
+
+document.getElementById('btn-query').addEventListener('click', async () => {
+  const a = document.getElementById('q-angle').value, t = document.getElementById('q-tol').value;
+  const d = await (await fetch(`/api/query?angle=${a}&tol=${t}`)).json();
+  document.getElementById('q-out').innerHTML = d.hits.length
+    ? `<table><thead><tr><th>Asset</th><th>Owner</th><th>Slices Matched</th></tr></thead><tbody>` +
+      d.hits.map(h => `<tr><td>${h.asset.name}</td><td>${h.asset.owner}</td><td>${h.match_count}</td></tr>`).join('') + '</tbody></table>'
+    : '<span class="hint">No registered assets matched this slice angle range.</span>';
+});
+
+async function refreshAssets() {
+  const d = await (await fetch('/api/assets')).json();
+  const li = d.ledger_integrity;
+  document.getElementById('ledger-status').innerHTML = `<span class="badge ${li.valid?'b-ok':'b-bad'}">IP Ledger Chain: ${li.valid ? 'VERIFIED INTACT' : 'BROKEN'} (${li.num_blocks} blocks)</span>`;
+  document.querySelector('#assets-table tbody').innerHTML = d.assets.map(a => `
+    <tr><td class="mono">${a.asset_id}</td><td>${a.name}</td><td>${a.category}</td><td>${a.owner}</td><td class="mono">${a.angle_hex}</td><td>${a.byte_size} B</td><td class="mono">${(a.ledger_block_hash||'').slice(0,12)}…</td></tr>`).join('');
+}
+document.getElementById('btn-refresh-db').addEventListener('click', refreshAssets);
+
+function renderTable(title, rows) {
+  if (!rows || !rows.length) return '';
+  const cols = Object.keys(rows[0]);
+  return `<h3>${title}</h3><div style="overflow:auto; margin-bottom:14px"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${r[c]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+async function loadResults() {
+  const d = await (await fetch('/api/results')).json();
+  const imgDiv = document.getElementById('bench-images');
+  imgDiv.innerHTML = d.images.length
+    ? d.images.map(src => `<img src="${src}?t=${Date.now()}" alt="${src}" />`).join('')
+    : '<p class="hint">No saved plots found yet. Run <code>python -m onion_hash.cli benchmark</code>.</p>';
+  const s = d.summary || {};
+  let sumHtml = '';
+  if (s.table5_summary) {
+    sumHtml += `<div class="kpis">` +
+      Object.entries(s.table5_summary).map(([k,v]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${k}</div></div>`).join('') + `</div>`;
+  }
+  document.getElementById('bench-summary').innerHTML = sumHtml;
+  let tbl = '';
+  if (s.retrieval_metrics) tbl += renderTable('Section 3.4: 3D Shape Retrieval Benchmark (NN, FT, ST)', s.retrieval_metrics);
+  if (s.table1_modifications) tbl += renderTable('Table 1: Rotation, Scale, Deform, Similar & Collisions', s.table1_modifications);
+  if (s.table5_tampering) tbl += renderTable('Table 5: Malicious Tampering Attacks', s.table5_tampering);
+  if (s.table6_timing) tbl += renderTable('Table 6: Hash Generation Time (M4)', s.table6_timing);
+  if (s.table3_collisions) tbl += renderTable('Table 3: Pairwise Collision Test', s.table3_collisions);
+  if (s.table4_ablation) tbl += renderTable('Table 4: Parameter Ablation (N, R, W)', s.table4_ablation);
+  document.getElementById('bench-tables').innerHTML = tbl;
+}
+
+document.getElementById('btn-load-results').addEventListener('click', loadResults);
+document.getElementById('btn-run-quick').addEventListener('click', async () => {
+  const b = document.getElementById('btn-run-quick'); b.disabled = true; b.textContent = 'Running...';
+  try {
+    const d = await (await fetch('/api/quick-benchmark', { method: 'POST' })).json();
+    document.getElementById('bench-summary').innerHTML = '<div class="kpis">' +
+      Object.entries(d.summary).map(([k,v]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${k}</div></div>`).join('') + '</div>';
+    document.getElementById('bench-tables').innerHTML = renderTable('Live Table 5 Tampering Check', d.rows);
+  } finally { b.disabled = false; b.textContent = 'Run Live Table 5 Check'; }
+});
+
+loadCatalog().then(() => document.getElementById('btn-hash').click());
+</script>
+</body>
+</html>

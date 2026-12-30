@@ -1,0 +1,6 @@
+Method,Projection,t/s,Bytes
+OH,10 Slices,0.0194,20
+GDM,50 Eigenvalues,0.0099,400
+R-BiHDM,15 Eigenvalues,0.0085,120
+SI-HKS,200 Eigenvalues,0.0014,128
+SI-HKS (fast),30 Eigenvalues,0.0009,128
